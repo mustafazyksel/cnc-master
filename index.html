@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CNC MASTER - CNC torna, freze ve imalat hesaplama ve teknik bilgi platformu.">
+<title>CNC MASTER | Torna & Freze</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="header">
+ <a class="school" href="#home"><img src="assets/okul-logo.png" alt="Özel Eskişehir OSB Mesleki ve Teknik Anadolu Lisesi logosu" onerror="this.style.display='none'"><span><b>ÖZEL ESKİŞEHİR OSB</b><small>MESLEKİ VE TEKNİK ANADOLU LİSESİ</small></span></a>
+ <a class="brand" href="#home"><span class="brand-mark">CM</span><span><b>CNC MASTER</b><small>TORNA • FREZE • İMALAT</small></span></a>
+ <nav class="nav"><a href="#tools">Hesaplamalar</a><a href="#academy">Öğrenme Merkezi</a><a href="#manual">Teknik Rehber</a></nav>
+ <button class="menu-toggle" aria-label="Menüyü aç">☰</button>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow"><i></i> CNC İŞLEMLERİ İÇİN DİJİTAL ATÖLYE</div>
+ <h1>Üretimin<br><em>matematiği.</em></h1>
+ <p>CNC torna ve freze işlemlerinde ihtiyaç duyulan temel hesaplamalar, teknik bilgiler ve programlama rehberi tek platformda.</p>
+ <div class="hero-actions"><a class="btn primary" href="#tools">Hesaplamalara başla <b>↗</b></a><a class="btn secondary" href="#academy">Keşfet <b>↓</b></a></div>
+ <div class="hero-stats"><div><b>09</b><span>HESAPLAMA ARACI</span></div><div><b>02</b><span>İŞLEME ALANI</span></div><div><b>G / M</b><span>KOD REHBERİ</span></div></div>
+ </div>
+ <div class="hero-visual">
+  <div class="visual-frame"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85" alt="Endüstriyel üretim atölyesi" onerror="this.style.display='none'"><div class="visual-overlay"></div><div class="visual-label"><span>01 / ATÖLYE</span><b>Hassasiyet. Güç. Kontrol.</b></div><div class="crosshair">＋</div></div>
+  <div class="floating-card"><span class="pulse"></span><small>İŞLEME MODU</small><b>PRECISION</b><code>G01 · M03 · RPM</code></div>
+  <div class="vertical-note">CNC ENGINEERING / 2026</div>
+ </div>
+</section>
+<section class="ticker"><div>TORNA <b>✳</b> FREZE <b>✳</b> KESME HIZI <b>✳</b> İLERLEME <b>✳</b> DEVİR <b>✳</b> TAKIM TEKNOLOJİSİ <b>✳</b> TORNA <b>✳</b> FREZE <b>✳</b></div></section>
+<section class="section" id="tools">
+ <div class="section-head"><div><div class="eyebrow">01 / HESAPLAMA MERKEZİ</div><h2>İşlemini seç.<br><em>Sonucunu bul.</em></h2></div><p>İhtiyacın olan hesaplamayı seç, değerleri gir ve kullanılan formülü incele.</p></div>
+ <div class="tool-layout"><aside class="tool-menu"><div class="menu-label">İŞLEM KATEGORİSİ</div><button class="tool-tab active" data-tool="turnrpm"><span>01</span> Torna / Devir</button><button class="tool-tab" data-tool="turnvc"><span>02</span> Torna / Kesme hızı</button><button class="tool-tab" data-tool="turnfeed"><span>03</span> Torna / İlerleme</button><button class="tool-tab" data-tool="turntime"><span>04</span> Torna / İşleme süresi</button><button class="tool-tab" data-tool="taper"><span>05</span> Torna / Koniklik</button><button class="tool-tab" data-tool="millrpm"><span>06</span> Freze / Devir</button><button class="tool-tab" data-tool="millfeed"><span>07</span> Freze / İlerleme</button><button class="tool-tab" data-tool="drillrpm"><span>08</span> Matkap / Devir</button><button class="tool-tab" data-tool="tap"><span>09</span> Kılavuz / Ön delik</button></aside>
+ <article class="calculator"><div class="calc-top"><div><div class="eyebrow" id="calc-category">CNC TORNA</div><h3 id="calc-title">Devir sayısı hesaplama</h3><p id="calc-desc">Kesme hızı ve parça çapına göre teorik iş mili devrini hesaplar.</p></div><div class="calc-icon">ƒx</div></div>
+ <div id="calc-fields" class="fields"></div><button id="calculate" class="calculate">HESAPLA <span>↗</span></button>
+ <div class="result" id="result" aria-live="polite"><div><small>HESAPLAMA SONUCU</small><strong>—</strong><p>Değerleri girerek hesaplamayı başlat.</p></div><span class="result-mark">＝</span></div>
+ <div class="formula"><span>KULLANILAN FORMÜL</span><code id="formula">n = (1000 × Vc) / (π × D)</code></div><p class="calc-note" id="calc-note">Not: Sonuç teorik değerdir. Tezgâhın devir sınırını kontrol et.</p>
+ </article></div>
+</section>
+<section class="photo-band"><div class="photo"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1100&q=85" alt="Metal işleme ve CNC makine ortamı" loading="lazy"></div><div class="photo-copy"><div class="eyebrow">ATÖLYEDEN BİLGİYE / 02</div><h2>Doğru hesap,<br><em>doğru üretim.</em></h2><p>Kesme parametrelerini anlamak; takım ömrü, yüzey kalitesi ve verimli üretim için önemlidir.</p><a href="#academy" class="text-link">Öğrenme merkezine git ↗</a></div></section>
+<section class="section academy" id="academy"><div class="section-head"><div><div class="eyebrow">02 / ÖĞRENME MERKEZİ</div><h2>Formülü bil.<br><em>Mantığını kavra.</em></h2></div><p>Hesaplamalarda kullanılan temel kavramları kısa açıklamalarla öğren.</p></div>
+ <div class="learning-grid">
+ <article class="learn-card"><span class="card-no">01 / TEMEL KAVRAM</span><div class="learn-symbol">RPM</div><h3>Devir sayısı (n)</h3><p>İş milinin bir dakikada yaptığı dönüş sayısıdır. Birimi dev/dak veya rpm olarak gösterilir.</p></article>
+ <article class="learn-card"><span class="card-no">02 / KESME PARAMETRESİ</span><div class="learn-symbol">Vc</div><h3>Kesme hızı</h3><p>Kesici takımın iş parçası yüzeyine göre aldığı çevresel hızdır. Genellikle m/dak kullanılır.</p></article>
+ <article class="learn-card"><span class="card-no">03 / İLERLEME</span><div class="learn-symbol">ƒ</div><h3>İlerleme miktarı</h3><p>Takımın kesme sırasında aldığı ilerleme mesafesidir. Torna için mm/dev, freze için mm/diş gibi ifade edilir.</p></article>
+ <article class="learn-card"><span class="card-no">04 / TAKIM BİLGİSİ</span><div class="learn-symbol">Ø</div><h3>Takım çapı</h3><p>Kesici takımın veya iş parçasının çapıdır. Devir ve kesme hızı hesaplarında önemli bir değişkendir.</p></article>
+ </div>
+</section>
+<section class="section manual" id="manual"><div class="section-head"><div><div class="eyebrow">03 / TEKNİK REHBER</div><h2>Tezgâhın<br><em>programlama dili.</em></h2></div><p>Yaygın G ve M kodlarını ara, kısa açıklamalarını incele.</p></div>
+ <div class="manual-box"><div class="manual-controls"><div class="segmented"><button class="seg active" data-kind="g">G KODLARI</button><button class="seg" data-kind="m">M KODLARI</button></div><input id="code-search" type="search" placeholder="Kod veya açıklama ara..."></div><div class="code-list" id="code-list"></div><p class="calc-note">Uyarı: Kodların anlamı kontrol ünitesine ve tezgâh üreticisine göre değişebilir. Gerçek makinede ilgili tezgâhın programlama kılavuzu esas alınmalıdır.</p></div>
+</section>
+<section class="disclaimer"><b>ÖNEMLİ NOT</b><p>Bu platform eğitim ve ön hesaplama amacıyla hazırlanmıştır. Gerçek imalatta kesici takım üreticisinin önerileri, malzeme özellikleri, bağlama koşulları ve tezgâh limitleri kontrol edilmelidir.</p></section>
+<section class="section" id="unit-converter">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">ÖLÇÜ BİRİMİ DÖNÜŞÜMÜ</span>
+            <h2>İnç ↔ Milimetre</h2>
+            <p>Teknik ölçüleri hızlıca dönüştür.</p>
+        </div>
+    </div>
+
+    <div class="converter-box">
+        <label for="unit-value">Dönüştürülecek değer</label>
+        <input type="number" id="unit-value" min="0" step="any"
+               placeholder="Örneğin 2.5">
+
+        <div class="converter-actions">
+            <button type="button" id="inch-to-mm">İnç → mm</button>
+            <button type="button" id="mm-to-inch">mm → İnç</button>
+        </div>
+
+        <div class="converter-result" id="unit-result">
+            Sonuç burada görünecek.
+        </div>
+
+        <p class="formula-note">
+            Formül: 1 inç = 25,4 mm
+        </p>
+    </div>
+</section>
+
+<section class="section" id="education">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">CNC MASTER AKADEMİ</span>
+            <h2>Teknik Eğitim Merkezi</h2>
+            <p>CNC alanında temel teknik bilgileri öğren.</p>
+        </div>
+    </div>
+
+    <input
+        type="text"
+        id="education-search"
+        placeholder="Konu ara... Örn: mikrometre, torna, freze"
+    >
+
+    <div class="education-grid">
+
+        <article class="education-card">
+            <span>01 / TORNA</span>
+            <h3>CNC Torna Eğitimi</h3>
+            <p>CNC torna tezgâhının çalışma mantığı, X ve Z eksenleri, iş parçası bağlama ve temel tornalama işlemleri.</p>
+            <ul>
+                <li>X ekseni: Çap yönündeki hareket</li>
+                <li>Z ekseni: Boyuna hareket</li>
+                <li>G00: Hızlı hareket</li>
+                <li>G01: Doğrusal kesme hareketi</li>
+            </ul>
+        </article>
+
+        <article class="education-card">
+            <span>02 / FREZE</span>
+            <h3>CNC Freze Eğitimi</h3>
+            <p>Freze tezgâhında takımın dönmesi ve iş parçasının işlenmesi hakkında temel bilgiler.</p>
+            <ul>
+                <li>X ekseni: Sağ-sol hareket</li>
+                <li>Y ekseni: Ön-arka hareket</li>
+                <li>Z ekseni: Yukarı-aşağı hareket</li>
+                <li>G17: XY düzlemi seçimi</li>
+            </ul>
+        </article>
+
+        <article class="education-card">
+            <span>03 / KESİCİ TAKIMLAR</span>
+            <h3>Kesici Takımlar</h3>
+            <p>İşleme sırasında kullanılan temel kesici takımlar ve görevleri.</p>
+            <ul>
+                <li>Matkap: Delik açma</li>
+                <li>Freze: Kanal ve yüzey işleme</li>
+                <li>Torna kalemi: Tornalama</li>
+                <li>Kılavuz: İç diş açma</li>
+            </ul>
+        </article>
+
+        <article class="education-card">
+            <span>04 / TEKNİK RESİM</span>
+            <h3>Teknik Resim Okuma</h3>
+            <p>Bir parçanın ölçülerini, görünüşlerini ve teknik işaretlerini anlama.</p>
+            <ul>
+                <li>Ø: Çap işareti</li>
+                <li>R: Yarıçap</li>
+                <li>±: Tolerans</li>
+                <li>Kesit görünüş: İç yapıyı gösterir</li>
+            </ul>
+        </article>
+
+        <article class="education-card">
+            <span>05 / ÖLÇME</span>
+            <h3>Kumpas ve Mikrometre</h3>
+            <p>İmal edilen parçaların ölçülerini kontrol etmek için kullanılan ölçüm araçları.</p>
+            <ul>
+                <li>Kumpas: İç, dış ve derinlik ölçümü</li>
+                <li>Mikrometre: Hassas dış ölçüm</li>
+                <li>Sıfır kontrolü: Ölçüm öncesi kontrol</li>
+                <li>Tolerans: İzin verilen ölçü aralığı</li>
+            </ul>
+        </article>
+
+        <article class="education-card">
+            <span>06 / FORMÜLLER</span>
+            <h3>CNC Temel Formülleri</h3>
+            <p>İşleme sırasında kullanılan temel hesaplamalar.</p>
+            <ul>
+                <li>Devir: n = (1000 × Vc) / (π × D)</li>
+                <li>Kesme hızı: Vc = (π × D × n) / 1000</li>
+                <li>Torna ilerleme: Vf = n × f</li>
+                <li>Freze ilerleme: Vf = n × z × fz</li>
+            </ul>
+        </article>
+
+    </div>
+    <p id="education-empty">Aradığın konu bulunamadı.</p>
+
+<!-- KESİCİ TAKIM VE MALZEME KATALOĞU -->
+<section class="section" id="tool-catalog">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">TEKNİK KATALOG</span>
+            <h2>Kesici Takım ve Malzemeler</h2>
+            <p>İmalatta kullanılan temel takım ve malzemeler.</p>
+        </div>
+    </div>
+
+    <input type="text" id="catalog-search"
+        placeholder="Takım veya malzeme ara...">
+
+    <div class="catalog-grid">
+        <article class="catalog-card">
+            <span>TAKIM 01</span>
+            <h3>Matkap</h3>
+            <p>Silindirik delik açma işlemlerinde kullanılır. HSS ve karbür çeşitleri bulunur.</p>
+            <strong>Kullanım: Delik delme</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>TAKIM 02</span>
+            <h3>Freze Takımı</h3>
+            <p>Düzlem, kanal, cep ve profil işleme işlemlerinde kullanılır.</p>
+            <strong>Kullanım: Frezeleme</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>TAKIM 03</span>
+            <h3>Torna Kalemi</h3>
+            <p>Dış çap, iç çap, alın ve kanal tornalama işlemlerinde kullanılır.</p>
+            <strong>Kullanım: Tornalama</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>TAKIM 04</span>
+            <h3>Kılavuz</h3>
+            <p>Deliklerin içerisine metrik veya farklı standartlarda vida dişi açar.</p>
+            <strong>Kullanım: İç diş açma</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>MALZEME 01</span>
+            <h3>Karbon Çeliği</h3>
+            <p>Makine parçaları ve çeşitli imalat ürünlerinde yaygın olarak kullanılır.</p>
+            <strong>Özellik: Dayanım ve işlenebilirlik</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>MALZEME 02</span>
+            <h3>Paslanmaz Çelik</h3>
+            <p>Korozyona karşı dayanıklıdır. İşlenmesinde uygun takım ve kesme şartları gerekir.</p>
+            <strong>Özellik: Korozyon direnci</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>MALZEME 03</span>
+            <h3>Alüminyum</h3>
+            <p>Hafif bir metaldir. Otomotiv, havacılık ve makine parçalarında kullanılır.</p>
+            <strong>Özellik: Düşük yoğunluk</strong>
+        </article>
+
+        <article class="catalog-card">
+            <span>MALZEME 04</span>
+            <h3>Pirinç</h3>
+            <p>Bakır ve çinko alaşımıdır. Bağlantı elemanları ve çeşitli makine parçalarında kullanılır.</p>
+            <strong>Özellik: İyi işlenebilirlik</strong>
+        </article>
+    </div>
+
+    <p id="catalog-empty">Aradığın kayıt bulunamadı.</p>
+</section>
+
+<!-- ÇÖZÜMLÜ CNC ÖRNEKLERİ -->
+<section class="section" id="solved-examples">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">UYGULAMALI ÖĞRENME</span>
+            <h2>Çözümlü CNC Örnekleri</h2>
+            <p>Temel CNC hesaplamalarını örneklerle öğren.</p>
+        </div>
+    </div>
+
+    <div class="example-grid">
+        <article class="example-card">
+            <span>ÖRNEK 01 / TORNA</span>
+            <h3>Devir Hesaplama</h3>
+            <p><b>Verilenler:</b> Vc = 120 m/dak, D = 50 mm</p>
+            <p><b>Formül:</b> n = (1000 × Vc) / (π × D)</p>
+            <p><b>İşlem:</b> n = 120000 / (3,14 × 50)</p>
+            <strong>Sonuç: Yaklaşık 764 dev/dak</strong>
+        </article>
+
+        <article class="example-card">
+            <span>ÖRNEK 02 / FREZE</span>
+            <h3>İlerleme Hesaplama</h3>
+            <p><b>Verilenler:</b> n = 1000, z = 4, fz = 0,05 mm/diş</p>
+            <p><b>Formül:</b> Vf = n × z × fz</p>
+            <p><b>İşlem:</b> Vf = 1000 × 4 × 0,05</p>
+            <strong>Sonuç: 200 mm/dak</strong>
+        </article>
+
+        <article class="example-card">
+            <span>ÖRNEK 03 / DÖNÜŞÜM</span>
+            <h3>İnçten Milimetreye</h3>
+            <p><b>Verilen:</b> 2 inç</p>
+            <p><b>Formül:</b> mm = inç × 25,4</p>
+            <p><b>İşlem:</b> 2 × 25,4</p>
+            <strong>Sonuç: 50,8 mm</strong>
+        </article>
+
+        <article class="example-card">
+            <span>ÖRNEK 04 / TORNA</span>
+            <h3>İlerleme Hesaplama</h3>
+            <p><b>Verilenler:</b> n = 800 dev/dak, f = 0,2 mm/dev</p>
+            <p><b>Formül:</b> Vf = n × f</p>
+            <p><b>İşlem:</b> Vf = 800 × 0,2</p>
+            <strong>Sonuç: 160 mm/dak</strong>
+        </article>
+    </div>
+
+    <p class="formula-note">
+        Örneklerdeki kesme değerleri matematik alıştırması içindir.
+        Gerçek üretimde takım üreticisinin ve tezgâhın önerileri kontrol edilmelidir.
+    </p>
+</section>
+</section>
+<section class="section" id="calculation-history">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">GEÇMİŞ İŞLEMLER</span>
+            <h2>Hesaplama Geçmişi</h2>
+            <p>Önceki hesaplamalarını görüntüle.</p>
+        </div>
+        <button type="button" id="clear-history">Geçmişi Temizle</button>
+    </div>
+
+    <div id="history-list">
+        <p>Henüz kayıtlı hesaplama bulunmuyor.</p>
+    </div>
+</section>
+<section class="creators">
+    <h2>HAZIRLAYANLAR</h2>
+    <div class="creators-list">
+        <span>Mustafa Özyüksel</span>
+        <span>Yusuf Burak Öksüz</span>
+        <span>Mert Demirayak</span>
+        <span>Sami Yüce</span>
+        <span>Mert Karagöz</span>
+        <span>Yalçın Hanay</span>
+    </div>
+</section>
+</main>
+<footer><div class="footer-brand">CNC MASTER <small>TORNA • FREZE • İMALAT</small></div><div>Özel Eskişehir OSB Mesleki ve Teknik Anadolu Lisesi</div><div>ÖĞRENCİ PROJESİ · 2026</div></footer>
+<script src="script.js"></script></body></html>
