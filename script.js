@@ -292,3 +292,29 @@ if (catalogSearch) {
 
     showDashboard();
 })();
+// CNC SÖZLÜĞÜ ARAMA
+
+(() => {
+    const search = document.getElementById("glossary-search");
+    const cards = document.querySelectorAll(".glossary-card");
+    const empty = document.getElementById("glossary-empty");
+
+    if (!search || !empty) return;
+
+    search.addEventListener("input", () => {
+        const value = search.value.toLocaleLowerCase("tr-TR").trim();
+        let visible = 0;
+
+        cards.forEach(card => {
+            const match = card.textContent
+                .toLocaleLowerCase("tr-TR")
+                .includes(value);
+
+            card.style.display = match ? "" : "none";
+
+            if (match) visible++;
+        });
+
+        empty.style.display = visible === 0 ? "block" : "none";
+    });
+})();
