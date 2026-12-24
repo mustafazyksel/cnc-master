@@ -264,3 +264,113 @@
     text-align: center;
     padding: 20px;
 }
+
+/* CNC MASTER ANA MENÜ */
+
+.dashboard {
+    padding: 65px 25px;
+    background: #0b1218;
+}
+
+.dashboard-welcome {
+    text-align: center;
+    padding: 35px 10px 45px;
+}
+
+.dashboard-welcome h1 {
+    color: #ff8c32;
+    font-size: clamp(36px, 6vw, 65px);
+    letter-spacing: 5px;
+    margin: 12px 0;
+}
+
+.dashboard-welcome h2 {
+    color: white;
+    font-size: 27px;
+}
+
+.dashboard-welcome p {
+    color: #aebbc5;
+}
+
+.dashboard-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-decoration: none;
+    background: #17232d;
+    border: 1px solid #35434e;
+    border-left: 4px solid #ff8c32;
+    border-radius: 10px;
+    padding: 25px;
+    min-height: 205px;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    background: #202f3b;
+    border-color: #ff8c32;
+}
+
+.dashboard-icon {
+    color: #ff8c32;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+    color: white;
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+.dashboard-card p {
+    color: #aebbc5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card-link {
+    color: #ff9b50;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 85px;
+}
+
+@media (max-width: 800px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard {
+        padding: 35px 15px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        min-height: 175px;
+    }
+}
