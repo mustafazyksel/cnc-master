@@ -318,3 +318,261 @@ if (catalogSearch) {
         empty.style.display = visible === 0 ? "block" : "none";
     });
 })();
+
+/* CNC MASTER - 3D CNC ATÖLYESİ */
+
+(() => {
+    const viewer = document.getElementById("cnc3d-viewer");
+
+    if (!viewer) return;
+
+    let started = false;
+
+    async function startCNC3D() {
+        if (started) return;
+        started = true;
+
+        try {
+            const THREE = await import(
+                "https://esm.sh/three@0.160.0"
+            );
+
+            const { OrbitControls } = await import(
+                "https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js"
+            );
+
+            viewer.innerHTML = "";
+
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color("#111a22");
+
+            const camera = new THREE.PerspectiveCamera(
+                45, 1, 0.1, 1000
+            );
+
+            camera.position.set(7, 5, 8);
+
+            const renderer = new THREE.WebGLRenderer({
+                antialias: true
+            });
+
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio, 2)
+            );
+
+            viewer.appendChild(renderer.domElement);
+
+            const controls = new OrbitControls(
+                camera,
+                renderer.domElement
+            );
+
+            controls.enableDamping = true;
+            controls.target.set(0, 0.5, 0);
+            controls.minDistance = 4;
+            controls.maxDistance = 15;
+
+            scene.add(
+                new THREE.AmbientLight(0xffffff, 1.5)
+            );
+
+            const light = new THREE.DirectionalLight(
+                0xffffff, 2
+            );
+
+            light.position.set(5, 8, 6);
+            scene.add(light);
+
+            const clickableParts = [];
+
+            function addPart(
+                geometry,
+                color,
+                position,
+                name,
+                description,
+                rotation
+            ) {
+                const material =
+                    new THREE.MeshStandardMaterial({
+                        color,
+                        metalness: 0.45,
+                        roughness: 0.4
+                    });
+
+                const mesh = new THREE.Mesh(
+                    geometry,
+                    material
+                );
+
+                mesh.position.set(...position);
+
+                if (rotation) {
+                    mesh.rotation.set(...rotation);
+                }
+
+                mesh.userData = { name, description };
+
+                scene.add(mesh);
+                clickableParts.push(mesh);
+
+                return mesh;
+            }
+
+            // TEZGAH GÖVDESİ
+            addPart(
+                new THREE.BoxGeometry(6, 0.45, 2.2),
+                "#52616c",
+                [0, 0, 0],
+                "Tezgâh Gövdesi",
+                "CNC torna tezgâhının ana taşıyıcı bölümüdür."
+            );
+
+            // FENER MİLİ
+            addPart(
+                new THREE.BoxGeometry(1.7, 2.3, 2),
+                "#87949c",
+                [-2, 1.25, 0],
+                "Fener Mili Gövdesi",
+                "İş milini barındırır ve iş parçasının dönmesini sağlar."
+            );
+
+            // AYNA
+            addPart(
+                new THREE.CylinderGeometry(0.85, 0.85, 0.45, 48),
+                "#c0c7cc",
+                [-1, 1.2, 0],
+                "Ayna",
+                "İş parçasını bağlamak ve merkezlemek için kullanılır.",
+                [0, 0, Math.PI / 2]
+            );
+
+            // İŞ PARÇASI
+            addPart(
+                new THREE.CylinderGeometry(0.32, 0.32, 2.1, 40),
+                "#e0a54b",
+                [0.2, 1.2, 0],
+                "İş Parçası",
+                "Kesici takım yardımıyla işlenen parçadır.",
+                [0, 0, Math.PI / 2]
+            );
+
+            // TAKIM TUTUCU
+            addPart(
+                new THREE.BoxGeometry(1, 0.55, 0.8),
+                "#d17a32",
+                [1.2, 0.75, 0.7],
+                "Takım Tutucu",
+                "Kesici takımı sabitler ve doğru konumda tutar."
+            );
+
+            // KESİCİ TAKIM
+            addPart(
+                new THREE.BoxGeometry(0.65, 0.15, 0.2),
+                "#e4e8eb",
+                [0.85, 1.08, 0.7],
+                "Kesici Takım",
+                "İş parçasından talaş kaldırarak şekil verir."
+            );
+
+            // KORUYUCU BÖLÜM
+            addPart(
+                new THREE.BoxGeometry(2.2, 1.5, 0.18),
+                "#344d5d",
+                [1.8, 1.1, -0.9],
+                "Koruyucu Bölüm",
+                "İşleme alanını çevreleyen güvenlik bölümüdür."
+            );
+
+            const grid = new THREE.GridHelper(
+                12, 12, 0x52616c, 0x29343d
+            );
+
+            grid.position.y = -0.25;
+            scene.add(grid);
+
+            // PARÇALARA DOKUNMA
+            const raycaster = new THREE.Raycaster();
+            const pointer = new THREE.Vector2();
+
+            renderer.domElement.addEventListener(
+                "pointerdown",
+                event => {
+                    const rect =
+                        renderer.domElement.getBoundingClientRect();
+
+                    pointer.x =
+                        ((event.clientX - rect.left) /
+                        rect.width) * 2 - 1;
+
+                    pointer.y =
+                        -((event.clientY - rect.top) /
+                        rect.height) * 2 + 1;
+
+                    raycaster.setFromCamera(pointer, camera);
+
+                    const hits = raycaster.intersectObjects(
+                        clickableParts
+                    );
+
+                    if (hits.length > 0) {
+                        const part = hits[0].object;
+
+                        document.getElementById(
+                            "cnc3d-title"
+                        ).textContent = part.userData.name;
+
+                        document.getElementById(
+                            "cnc3d-description"
+                        ).textContent = part.userData.description;
+                    }
+                }
+            );
+
+            // EKRAN BOYUTUNA UYUM
+            function resize() {
+                const width = viewer.clientWidth;
+                const height = viewer.clientHeight;
+
+                if (!width || !height) return;
+
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+
+                renderer.setSize(width, height);
+            }
+
+            const observer = new ResizeObserver(resize);
+            observer.observe(viewer);
+            resize();
+
+            // ANİMASYON
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+        } catch (error) {
+            console.error("3D model hatası:", error);
+            started = false;
+
+            viewer.innerHTML =
+                '<p style="padding:20px;color:#ff8c32;">3D model yüklenemedi. İnternet bağlantısını kontrol et.</p>';
+        }
+    }
+
+    // 3D BÖLÜMÜ GÖRÜNÜR OLUNCA BAŞLAT
+    const visibilityObserver = new IntersectionObserver(
+        entries => {
+            if (entries[0].isIntersecting) {
+                startCNC3D();
+                visibilityObserver.disconnect();
+            }
+        }
+    );
+
+    visibilityObserver.observe(viewer);
+})();
