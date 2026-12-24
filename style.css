@@ -684,3 +684,19 @@ section[id] {
         padding: 18px;
     }
 }
+#cnc3d-viewer {
+    position: relative !important;
+    width: 100% !important;
+    height: 430px !important;
+    min-height: 430px !important;
+    overflow: hidden;
+    background: #111a22;
+    border: 1px solid #35434e;
+    border-radius: 14px;
+}
+
+#cnc3d-viewer canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
