@@ -602,3 +602,85 @@ section[id] {
     width: 100%;
     box-sizing: border-box;
 }
+.cnc3d-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#cnc3d-viewer {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #35434e;
+    border-radius: 14px;
+    background: #111a22;
+    touch-action: none;
+}
+
+#cnc3d-viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.cnc3d-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ff8a24;
+}
+
+.cnc3d-info {
+    padding: 25px;
+    border: 1px solid #35434e;
+    border-radius: 14px;
+    background: #17232d;
+}
+
+.cnc3d-info span {
+    color: #ff8a24;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.cnc3d-info h3 {
+    margin: 15px 0;
+    color: #fff;
+}
+
+.cnc3d-info p {
+    color: #c0cbd3;
+    line-height: 1.7;
+}
+
+.cnc3d-help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    color: #b9c5ce;
+    font-size: 13px;
+}
+
+.cnc3d-help span {
+    color: #ff8a24;
+}
+
+@media (max-width: 700px) {
+    .cnc3d-container {
+        grid-template-columns: 1fr;
+    }
+
+    #cnc3d-viewer {
+        height: 320px;
+    }
+
+    .cnc3d-info {
+        padding: 18px;
+    }
+}
