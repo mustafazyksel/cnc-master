@@ -231,3 +231,64 @@ if (catalogSearch) {
             visibleCount === 0 ? "block" : "none";
     });
 }
+
+/* CNC MASTER ANA MENÜ GEÇİŞ SİSTEMİ */
+
+(function () {
+    const dashboard = document.getElementById("dashboard");
+
+    if (!dashboard) return;
+
+    const sections = Array.from(document.querySelectorAll("section"));
+    
+    function showDashboard() {
+        sections.forEach(section => {
+            section.classList.add("page-hidden");
+        });
+
+        dashboard.classList.remove("page-hidden");
+        window.scrollTo(0, 0);
+    }
+
+    function showSection(section) {
+        sections.forEach(item => {
+            item.classList.add("page-hidden");
+        });
+
+        section.classList.remove("page-hidden");
+
+        let homeButton = section.querySelector(".home-return");
+
+        if (!homeButton) {
+            homeButton = document.createElement("button");
+            homeButton.className = "home-return";
+            homeButton.textContent = "← ANA MENÜYE DÖN";
+            homeButton.type = "button";
+
+            homeButton.addEventListener("click", showDashboard);
+
+            section.prepend(homeButton);
+        }
+
+        window.scrollTo(0, 0);
+    }
+
+    dashboard.addEventListener("click", function (event) {
+        const card = event.target.closest(".dashboard-card");
+
+        if (!card) return;
+
+        const targetId = card.getAttribute("href");
+
+        if (!targetId || !targetId.startsWith("#")) return;
+
+        const targetSection = document.querySelector(targetId);
+
+        if (!targetSection) return;
+
+        event.preventDefault();
+        showSection(targetSection);
+    });
+
+    showDashboard();
+})();

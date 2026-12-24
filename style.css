@@ -480,3 +480,27 @@ section[id] {
         min-height: 160px;
     }
 }
+
+/* SAYFA GEÇİŞ SİSTEMİ */
+
+.page-hidden {
+    display: none !important;
+}
+
+.home-return {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 11px 18px;
+    background: #ff8c32;
+    color: #111820;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.home-return:hover {
+    background: #ffaa60;
+    transform: translateY(-2px);
+}
