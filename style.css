@@ -504,3 +504,96 @@ section[id] {
     background: #ffaa60;
     transform: translateY(-2px);
 }
+/* CNC SÖZLÜĞÜ */
+
+.glossary-section {
+    margin-top: 55px;
+    padding-top: 35px;
+    border-top: 1px solid #35434e;
+}
+
+.glossary-heading {
+    margin-bottom: 25px;
+}
+
+.glossary-heading h2 {
+    color: #fff;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.glossary-heading p {
+    color: #aebbc5;
+}
+
+#glossary-search {
+    width: 100%;
+    max-width: 500px;
+    padding: 14px;
+    margin-bottom: 25px;
+    background: #111b24;
+    border: 1px solid #35434e;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+}
+
+#glossary-search:focus {
+    border-color: #ff8c32;
+}
+
+.glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.glossary-card {
+    background: #17232d;
+    border: 1px solid #35434e;
+    border-left: 3px solid #ff8c32;
+    border-radius: 9px;
+    padding: 20px;
+    transition: .25s;
+}
+
+.glossary-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff8c32;
+}
+
+.glossary-card span {
+    color: #ff8c32;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.glossary-card h3 {
+    color: white;
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.glossary-card p {
+    color: #aebbc5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#glossary-empty {
+    display: none;
+    color: #ff8c32;
+    margin-top: 20px;
+}
+
+@media(max-width: 800px) {
+    .glossary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .glossary-grid {
+        grid-template-columns: 1fr;
+    }
+}
